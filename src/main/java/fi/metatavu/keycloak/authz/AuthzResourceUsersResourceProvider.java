@@ -10,8 +10,8 @@ import org.keycloak.authorization.AuthorizationProvider;
 import org.keycloak.authorization.AuthorizationProviderFactory;
 import org.keycloak.authorization.Decision;
 import org.keycloak.authorization.common.DefaultEvaluationContext;
-import org.keycloak.authorization.common.UserModelIdentity;
 import org.keycloak.authorization.identity.Identity;
+import org.keycloak.authorization.identity.UserModelIdentity;
 import org.keycloak.authorization.model.Resource;
 import org.keycloak.authorization.model.ResourceServer;
 import org.keycloak.authorization.model.Scope;
@@ -79,13 +79,13 @@ public class AuthzResourceUsersResourceProvider implements RealmResourceProvider
       .setHeaders(headers)
       .authenticate();
 
-    if (auth == null || auth.getUser() == null || auth.getToken() == null) {
+    if (auth == null || auth.user() == null || auth.token() == null) {
       return Response.status(Response.Status.UNAUTHORIZED)
         .entity("Unauthorized")
         .build();
     }
 
-    Map<String, AccessToken.Access> resourceAccess = auth.getToken().getResourceAccess();
+    Map<String, AccessToken.Access> resourceAccess = auth.token().getResourceAccess();
     AccessToken.Access realmManagementAccess = resourceAccess.get("realm-management");
 
     if (realmManagementAccess == null || !realmManagementAccess.isUserInRole(AdminRoles.QUERY_USERS)) {
@@ -168,13 +168,13 @@ public class AuthzResourceUsersResourceProvider implements RealmResourceProvider
       .setHeaders(headers)
       .authenticate();
 
-    if (auth == null || auth.getUser() == null || auth.getToken() == null) {
+    if (auth == null || auth.user() == null || auth.token() == null) {
       return Response.status(Response.Status.UNAUTHORIZED)
         .entity("Unauthorized")
         .build();
     }
 
-    Map<String, AccessToken.Access> resourceAccess = auth.getToken().getResourceAccess();
+    Map<String, AccessToken.Access> resourceAccess = auth.token().getResourceAccess();
     AccessToken.Access realmManagementAccess = resourceAccess.get("realm-management");
 
     if (realmManagementAccess == null || !realmManagementAccess.isUserInRole(AdminRoles.QUERY_USERS)) {
@@ -344,4 +344,3 @@ public class AuthzResourceUsersResourceProvider implements RealmResourceProvider
   }
 
 }
-

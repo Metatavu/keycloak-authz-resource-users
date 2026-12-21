@@ -24,7 +24,7 @@ import static org.hamcrest.Matchers.*;
 class ResourceUsersTests {
 
   @Container
-  private static final KeycloakContainer keycloak = new KeycloakContainer("quay.io/keycloak/keycloak:25.0.0")
+  private static final KeycloakContainer keycloak = new KeycloakContainer("quay.io/keycloak/keycloak:26.8.4")
     .withProviderClassesFrom("target/classes")
     .withRealmImportFile("kc.json")
     .withFeaturesEnabled("scripts");
