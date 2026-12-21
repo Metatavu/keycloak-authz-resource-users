@@ -1,0 +1,5 @@
+jdk:
+  - openjdk21
+
+install:
+  - mvn -B -U --settings .mvn/jitpack-settings.xml -DskipTests -Dgpg.skip=true -Dmaven.javadoc.skip=true clean install
